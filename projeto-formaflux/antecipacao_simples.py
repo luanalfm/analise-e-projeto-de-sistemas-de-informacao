@@ -18,10 +18,13 @@ from antecipacao import Antecipacao
 from parcela import Parcela
 
 
+# HERANCA (POO): especializa Antecipacao e reutiliza suas regras comuns.
 class AntecipacaoSimples(Antecipacao):
     def __init__(self, taxa_mensal: Decimal, tarifa_fixa: Decimal):
+        # SUPER(): reaproveita o construtor e as validacoes da superclasse.
         super().__init__(taxa_mensal, tarifa_fixa)
 
+    # POLIMORFISMO (OVERRIDE): implementa o contrato com desconto simples.
     def calcular_valor_liquido(self, parcela: Parcela) -> Decimal:
 
         # Valida a viabilidade do desconto comercial simples.
