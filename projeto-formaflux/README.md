@@ -71,15 +71,32 @@ Esses valores são calculados por modelos didáticos; não representam oferta de
 
 Na pasta do projeto, execute:
 
-```powershell
-py -m unittest discover -s testes -v
+```bash
+python -m unittest discover -s testes -v
 ```
 
-Os testes abrangem resultados das fórmulas, herança, polimorfismo, validação de atributos, parcela duplicada e situações inválidas.
+A versão do repositório contém **14 testes unitários**, que cobrem cálculos financeiros, herança, polimorfismo, encapsulamento, validações, situações inválidas e valores-limite.
 
 ## Modelagem UML
 
-A implementação é acompanhada, na atividade acadêmica, de diagramas de **casos de uso, classes, sequência e atividades**, que devem ser coerentes com os métodos do programa. A documentação final poderá ser adicionada à pasta do projeto após a revisão da equipe.
+O projeto foi documentado em um **PDF acadêmico único**, entregue separadamente pelo AVA, com os quatro diagramas UML exigidos:
+
+1. **Casos de uso:** CSU01 (cadastrar turma), CSU02 (cadastrar parcela), CSU03 (consultar parcelas), CSU04 (simular antecipação), CSU05 (comparar modalidades) e CSU06 (validar parâmetros), incluindo relações «include» e «extend».
+2. **Classes:** hierarquia `Antecipacao` → `AntecipacaoSimples` / `AntecipacaoComposta`, classes `Turma` e `Parcela`, relacionamentos, visibilidades e métodos. A interface `FormaFluxApp` é complementar.
+3. **Sequência:** cenário de sucesso de **CSU05 — Comparar modalidades**, iniciado no menu CLI, com busca de parcela e execução dos dois cálculos.
+4. **Atividades:** decisões e caminhos alternativos de **CSU05**, incluindo verificação de turma e parcela, validação de parâmetros e resultados dos cálculos.
+
+Os diagramas representam o código-fonte entregue e o fluxo principal demonstrado na apresentação.
+
+## Organização para a entrega (2ª VA)
+
+- **Via GitHub:** compartilhar o link público deste repositório, na pasta `projeto-formaflux`.
+- **Via ZIP:** compactar apenas os arquivos do projeto (`.py`, `testes/`, `README.md` e `requirements.txt`), preservando a organização das pastas.
+- **PDF obrigatório:** anexar separadamente no AVA o documento acadêmico único com identificação da dupla, escopo e os quatro diagramas UML.
+- **Não incluir** `.venv/`, `__pycache__/`, `.git/`, arquivos `.pyc` ou dados temporários.
+- Para executar o requisito obrigatório, utilizar `python main.py`. A GUI é opcional e depende da instalação de `requirements.txt`.
+
+O código-fonte não possui armazenamento permanente; a persistência e os recursos adicionais da 3ª VA não fazem parte dos requisitos desta entrega regular.
 
 ## Colaboração
 
