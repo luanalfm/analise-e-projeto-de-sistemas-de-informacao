@@ -94,6 +94,8 @@ def comparar_modalidades(parcela: Parcela, taxa: Decimal, tarifa: Decimal) -> No
         ("Desconto comercial simples", AntecipacaoSimples(taxa, tarifa)),
         ("Valor presente composto", AntecipacaoComposta(taxa, tarifa)),
     ]
+    # POLIMORFISMO: a mesma chamada funciona para objetos de classes diferentes.
+    # Cada modalidade executa sua propria implementacao do calculo.
     for nome, modalidade in modalidades:
         try:
             valor = modalidade.calcular_valor_liquido(parcela)
