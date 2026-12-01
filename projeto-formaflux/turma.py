@@ -22,6 +22,8 @@ class Turma:
 
         self._nome = nome_limpo
         self._ano = ano
+        # AGREGACAO (UML): a turma reune objetos Parcela na sua colecao.
+        # __parcelas restringe o acesso direto a essa lista (encapsulamento).
         self.__parcelas: list[Parcela] = []
 
     @property
@@ -46,6 +48,7 @@ class Turma:
                 return parcela
         return None
 
+    # ENCAPSULAMENTO: retorna copia da lista, evitando alteracoes externas diretas.
     def listar_parcelas(self) -> list[Parcela]:
         # A lista original nao e devolvida, para evitar alteracoes por fora.
         return self.__parcelas.copy()
