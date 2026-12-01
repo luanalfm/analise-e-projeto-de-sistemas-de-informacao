@@ -27,10 +27,12 @@ class Parcela:
         """O identificador pode ser consultado, mas nao alterado."""
         return self._id_parcela
 
+    # ENCAPSULAMENTO (POO): property oferece leitura controlada do valor.
     @property
     def valor_nominal(self) -> Decimal:
         return self._valor_nominal
 
+    # SETTER: valida cada alteracao para manter o objeto em estado valido.
     @valor_nominal.setter
     def valor_nominal(self, valor: Decimal):
         try:
