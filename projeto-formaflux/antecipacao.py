@@ -17,6 +17,8 @@ from parcela import Parcela
 CENTAVO = Decimal("0.01")
 
 
+# ABSTRACAO (POO): esta superclasse define o contrato comum das antecipacoes.
+# ABC impede instanciar uma modalidade sem implementar o calculo abstrato.
 class Antecipacao(ABC):
     def __init__(self, taxa_mensal: Decimal, tarifa_fixa: Decimal):
         try:
@@ -66,6 +68,7 @@ class Antecipacao(ABC):
         return liquido
 
 
+    # CONTRATO ABSTRATO: toda modalidade concreta deve implementar este metodo.
     @abstractmethod
     def calcular_valor_liquido(self, parcela: Parcela) -> Decimal:
         """Calcula quanto a comissao receberia agora."""
